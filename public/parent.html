@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8f5" />
+    <title>Tutor IA — Parent dashboard</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/parent.css" />
+    <script src="/markdown.js" defer></script>
+    <script src="/parent.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Tutor IA home">
+        <span class="brand-mark" aria-hidden="true">✦</span><span>Tutor <b>IA</b></span>
+      </a>
+      <a class="parent-home-link" href="/">Student sign in</a>
+    </header>
+    <main class="parent-shell">
+      <section id="parent-login-panel" class="parent-login form-panel">
+        <p class="section-kicker">FAMILY LEARNING SPACE</p>
+        <h1>Stay close to their learning.</h1>
+        <p>
+          Enter the parent email used to approve your student’s account. We’ll email you a private
+          sign-in link.
+        </p>
+        <form id="parent-login">
+          <label
+            >Parent email<input
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="parent@example.com"
+          /></label>
+          <button class="primary-button">Email me a sign-in link</button>
+        </form>
+        <p class="parent-privacy-note">
+          Your dashboard shows learning activity and summaries, never private conversations.
+        </p>
+      </section>
+
+      <section id="parent-content" hidden>
+        <div class="parent-heading">
+          <div>
+            <p class="section-kicker">FAMILY LEARNING SPACE</p>
+            <h1>Your students</h1>
+            <p>Learning snapshots, topics, and next steps.</p>
+          </div>
+          <button id="parent-logout" class="secondary-button" type="button">Sign out</button>
+        </div>
+        <div id="parent-students" class="parent-students"></div>
+      </section>
+      <p id="parent-message" role="status" aria-live="polite"></p>
+    </main>
+  </body>
+</html>

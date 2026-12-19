@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import { createAccounts } from '../src/accounts.js';
 
@@ -6,6 +9,16 @@ test('registration validates required details and starts with approval pending',
   const accounts = createAccounts();
   try {
     assert.throws(() => accounts.register({ email: 'invalid' }), /valid email/);
+    assert.throws(
+      () =>
+        accounts.register({
+          email: 'student@example.test',
+          parentEmail: 'parent@example.test',
+          grade: '13',
+          password: 'a-strong-passphrase',
+        }),
+      /valid email/,
+    );
     const student = accounts.register({
       email: 'STUDENT@example.test',
       parentEmail: 'parent@example.test',
@@ -37,6 +50,58 @@ test('student accounts are distinct and email addresses cannot be reused', () =>
     assert.throws(() => accounts.register({ ...details, email: 'ONE@example.test' }));
   } finally {
     accounts.close();
+  }
+});
+
+test('sessions identify only their own student, expire, and can be revoked', () => {
+  const accounts = createAccounts();
+  try {
+    const details = {
+      parentEmail: 'parent@example.test',
+      grade: '7',
+      password: 'a-strong-passphrase',
+    };
+    const first = accounts.register({ ...details, email: 'one@example.test' });
+    const second = accounts.register({ ...details, email: 'two@example.test' });
+    const firstToken = accounts.createSession(first.id, { now: 1000, lifetimeMs: 100 });
+    const secondToken = accounts.createSession(second.id, { now: 1000, lifetimeMs: 100 });
+    assert.equal(accounts.getSession(firstToken, 1050).id, first.id);
+    assert.equal(accounts.getSession(secondToken, 1050).id, second.id);
+    assert.equal(accounts.getSession(firstToken, 1100), null);
+    accounts.revokeSession(secondToken);
+    assert.equal(accounts.getSession(secondToken, 1050), null);
+    assert.equal(accounts.getSession('invalid', 1050), null);
+  } finally {
+    accounts.close();
+  }
+});
+
+test('accounts and sessions persist across database reopen', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'tutor-accounts-'));
+  const filename = join(directory, 'accounts.sqlite');
+  try {
+    const first = createAccounts(filename);
+    const student = first.register({
+      email: 'student@example.test',
+      parentEmail: 'parent@example.test',
+      grade: '6',
+      password: 'a-strong-passphrase',
+    });
+    const token = first.createSession(student.id);
+    first.close();
+
+    const reopened = createAccounts(filename);
+    try {
+      assert.equal(
+        reopened.authenticate('student@example.test', 'a-strong-passphrase').id,
+        student.id,
+      );
+      assert.equal(reopened.getSession(token).id, student.id);
+    } finally {
+      reopened.close();
+    }
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
   }
 });
 

@@ -1,0 +1,140 @@
+.parent-home-link {
+  color: var(--ink, #24342d);
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.parent-shell {
+  width: min(920px, calc(100% - 40px));
+  margin: 54px auto;
+}
+
+.parent-login {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 36px;
+}
+
+.parent-login h1,
+.parent-heading h1 {
+  margin: 9px 0 12px;
+  color: #22342b;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(30px, 5vw, 42px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.parent-login > p:not(.section-kicker),
+.parent-heading > div > p:not(.section-kicker) {
+  color: #617068;
+  line-height: 1.65;
+}
+
+.parent-login form {
+  display: grid;
+  gap: 17px;
+  margin-top: 24px;
+}
+
+.parent-login input {
+  width: 100%;
+}
+
+.parent-privacy-note {
+  margin-top: 22px;
+  font-size: 12px;
+}
+
+.parent-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.parent-students {
+  display: grid;
+  gap: 16px;
+}
+
+.parent-student-card {
+  padding: 24px;
+  border: 1px solid #e3e9e2;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgb(25 45 34 / 4%);
+}
+
+.parent-student-card h2 {
+  margin: 0 0 4px;
+  color: #22342b;
+  font-size: 19px;
+}
+
+.parent-student-meta {
+  margin: 0 0 18px;
+  color: #77837c;
+  font-size: 12px;
+}
+
+.parent-learning-section {
+  padding-top: 15px;
+  border-top: 1px solid #edf0ec;
+}
+
+.parent-learning-section + .parent-learning-section {
+  margin-top: 15px;
+}
+
+.parent-learning-section h3 {
+  margin: 0 0 10px;
+  color: #526359;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.parent-learning-section p,
+.parent-learning-section li {
+  color: #48574e;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.parent-learning-section ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
+}
+
+#parent-message {
+  min-height: 24px;
+  color: #526359;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .parent-shell {
+    width: calc(100% - 26px);
+    margin-top: 24px;
+  }
+
+  .parent-login,
+  .parent-student-card {
+    padding: 20px;
+  }
+
+  .parent-heading {
+    align-items: flex-start;
+  }
+}
+.parent-summary-content .summary-markdown h2,
+.parent-summary-content .summary-markdown h3,
+.parent-summary-content .summary-markdown h4 {
+  margin: 14px 0 5px;
+  color: #31463a;
+}
