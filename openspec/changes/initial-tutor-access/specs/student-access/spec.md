@@ -25,8 +25,19 @@ The system SHALL enable a parent to approve a pending student account through an
 - **THEN** the system does not approve the account and explains that the link is invalid
 
 ### Requirement: Restrict unapproved accounts
-The system SHALL prevent accounts without parent approval from accessing tutoring while allowing them to view an introduction.
+The system SHALL prevent accounts without parent approval or an authorized parent AI connection from accessing tutoring while allowing them to view an introduction.
 
 #### Scenario: Tutoring before approval
 - **WHEN** an unapproved student attempts to use the tutor
 - **THEN** the system denies tutoring access and indicates that parent approval is pending
+
+#### Scenario: Tutoring without a parent connection
+- **WHEN** an approved student attempts tutoring and the parent's AI connection is missing, unavailable, or revoked
+- **THEN** the system denies tutoring access and explains that the parent connection needs attention
+
+### Requirement: Parent controls AI connection
+The system SHALL allow the parent to authorize and disconnect their AI connection without sharing provider credentials with the student.
+
+#### Scenario: Parent disconnects access
+- **WHEN** the parent disconnects the AI connection
+- **THEN** the system stops using it for the student's tutoring requests
