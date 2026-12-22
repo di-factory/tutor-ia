@@ -11,7 +11,11 @@ The tutor SHALL respond in English to maths and English questions using the stud
 
 #### Scenario: Student asks a question
 - **WHEN** an approved student selects a subject and topic and sends a question
-- **THEN** the tutor responds with guidance adapted to that context and the student's grade
+- **THEN** the tutor uses the authorized parent connection and responds with guidance adapted to that context and the student's grade
+
+#### Scenario: Parent connection becomes unavailable
+- **WHEN** the parent connection is disconnected or cannot be used for a tutoring request
+- **THEN** the system does not use another user's connection and explains that tutoring is unavailable
 
 ### Requirement: Topic selection
 The system SHALL offer a topic list and an Other option for student-provided topics.
